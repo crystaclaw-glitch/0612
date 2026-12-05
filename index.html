@@ -30,9 +30,9 @@
 <section class="slide wine after" data-i="2">
  <button class="lace r" id="mw" style="--i:0">make a wish!</button>
  <div class="side l"><i data-t="Cheers! 🥂 Untuk semua hal baik yang sedang menujumu">cheers!</i><svg class="gi" data-t="Satu hadiah kecil: senyum dari aku 🎁"><use href="#g"/></svg><i data-t="Celebrate! Hari ini kamu boleh bersenang-senang tanpa rasa bersalah 🎉">celebrate</i></div>
- <svg class="cake r" id="cake" style="--i:1" viewBox="0 0 200 230"><g fill="none" stroke="#f2e8d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="205" rx="86" ry="10"/><path d="M26 140v58c0 8 148 8 148 0v-58"/><ellipse cx="100" cy="140" rx="74" ry="11"/><path d="M42 160q16 12 32 0t32 0 32 0 20 6M32 182q20 10 34 0t34 0 34 0 28 4"/><path d="M52 96v44M148 96v44"/><ellipse cx="100" cy="96" rx="48" ry="8"/><path d="M60 118q13 10 26 0t26 0 26 0"/><path d="M100 90c-14-18-30-6-18 4 6 4 14 0 18-4 4 4 12 8 18 4 12-10-4-22-18-4zM94 94c-8 14-14 28-22 38M106 94c8 14 14 28 22 38"/></g>
-  <g class="cd" stroke="#f2e8d3" stroke-width="5" stroke-linecap="round"><path d="M70 82v-20M100 78v-24M130 82v-20"/></g>
-  <g class="fl"><ellipse cx="70" cy="54" rx="5" ry="9" fill="#ffd77a"/><ellipse cx="100" cy="46" rx="5" ry="9" fill="#ffd77a"/><ellipse cx="130" cy="54" rx="5" ry="9" fill="#ffd77a"/></g></svg>
+ <svg class="cake r" id="cake" style="--i:1" viewBox="0 0 200 230"><g fill="none" stroke="#fbf4f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="205" rx="86" ry="10"/><path d="M26 140v58c0 8 148 8 148 0v-58"/><ellipse cx="100" cy="140" rx="74" ry="11"/><path d="M42 160q16 12 32 0t32 0 32 0 20 6M32 182q20 10 34 0t34 0 34 0 28 4"/><path d="M52 96v44M148 96v44"/><ellipse cx="100" cy="96" rx="48" ry="8"/><path d="M60 118q13 10 26 0t26 0 26 0"/><path d="M100 90c-14-18-30-6-18 4 6 4 14 0 18-4 4 4 12 8 18 4 12-10-4-22-18-4zM94 94c-8 14-14 28-22 38M106 94c8 14 14 28 22 38"/></g>
+  <g class="cd" stroke="#fbf4f2" stroke-width="5" stroke-linecap="round"><path d="M70 82v-20M100 78v-24M130 82v-20"/></g>
+  <g class="fl"><ellipse cx="70" cy="54" rx="5" ry="9" fill="#f3d9da"/><ellipse cx="100" cy="46" rx="5" ry="9" fill="#f3d9da"/><ellipse cx="130" cy="54" rx="5" ry="9" fill="#f3d9da"/></g></svg>
  <div class="side rr"><span class="blw">blow the candles</span><b class="bal" data-t="Balon pertama: semoga hari ini seringan balon 🎈">🎈</b><b class="bal" data-t="Balon kedua: semoga mimpimu terbang setinggi ini 🎈">🎈</b></div>
  <p class="ser r wm" id="wm" style="--i:2">Semoga tahun ini menjadi tempat bagi semua doa baikmu untuk menemukan jalannya. Semoga hal-hal yang selama ini kamu tunggu akhirnya datang dengan cara yang paling indah.</p>
  <button class="btn r" id="bl" style="--i:3">Blow the Candles 🕯️</button><button class="lnk" id="mic">atau tiup lewat mic 🎤</button>
@@ -81,4 +81,11 @@
 
 <nav id="ui"><button id="prev">←</button><div id="dots"></div><span id="num2">01 / 09</span><button id="next">Next →</button></nav>
 </main><div id="toast"></div>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script><audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<button id="musik" type="button" aria-label="Putar atau jeda lagu">♫</button>
+<script>
+const lagu=document.getElementById('lagu'),tombol=document.getElementById('musik');
+document.addEventListener('click',e=>{if(e.target!==tombol)lagu.play().catch(()=>{})},{once:true,capture:true});
+tombol.addEventListener('click',e=>{e.stopPropagation();lagu.paused?lagu.play().catch(()=>{}):lagu.pause()});
+</script>
+</body></html>
