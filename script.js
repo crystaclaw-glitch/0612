@@ -83,7 +83,28 @@ $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
 $('#lx').onclick=()=>$('#lm').classList.remove('on');$('#lm').onclick=e=>{if(e.target.id=='lm')$('#lm').classList.remove('on')};
 // slide 6 reasons
-const RS=['kebaikanmu','hatimu yang indah','selera humormu','perhatianmu','kegigihanmu','senyummu','kesabaranmu','kecerdasanmu','ketangguhanmu','kejujuranmu','kreativitasmu','kepedulianmu yang tulus','kekuatanmu di hari-hari sulit','kemauanmu untuk terus belajar','keunikan kecilmu','kehadiranmu yang menenangkan','ketulusanmu','mimpi dan ambisimu','caramu membuat orang merasa disayang','tawamu yang menular','caramu peduli diam-diam','keberanianmu mencoba lagi','kelembutanmu','semangatmu','rasa ingin tahumu','caramu mencintai','caramu bertahan','kesederhanaanmu','kerja kerasmu','cahayamu'];
+const RS = [
+  'Your kindness',
+  'Your sense of humor',
+  'The way you care',
+  'Your little habits',
+  'Your determination',
+  'Your smile',
+  'Your "gaje lu"',
+  'Your honesty',
+  'Your intelligence',
+  'Your curiosity',
+  'Your creativity',
+  'The way you listen',
+  'Your thoughtfulness',
+  'Your silly side',
+  'Your uniqueness',
+  'The way you see things',
+  'Your efforts, even the little ones',
+  'Your dreams and ambitions',
+  'The comfort of having you around',
+  'Simply being you'
+];
 const rl=$('#rs');rl.style.setProperty('--n',A);let rd=0;
 for(let i=0;i<A;i++){const li=document.createElement('li'),last=i==A-1;li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${last?'cukup dengan menjadi dirimu ♡':RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
 // slide 7 things
@@ -103,7 +124,7 @@ $('#wds').innerHTML=WS.map(w=>`<span style="--r:${(Math.random()*6-3).toFixed(1)
 $$('#wds span').forEach(s=>s.onclick=e=>{if(s.classList.contains('on'))return;s.classList.add('on');wd++;toast('Semoga hidup memberimu '+s.textContent+' ♡');pop(e.clientX,e.clientY,'✨');if(wd==WS.length){mid()}});
 $$('.gs svg').forEach((g,i)=>g.onclick=e=>{g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk');burst(e.clientX,e.clientY,40);toast(['Hadiah pertama: pelukan dariku 🤗','Hadiah kedua: waktu yang tenang untukmu 🌙','Hadiah ketiga: seribu alasan untuk tersenyum 🌷'][i])});
 // slide 9 locket
-$('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='dulu dan sekarang, kamu tetap luar biasa ✨';toast(`Selamat ulang tahun ke-${A}, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
+$('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='You\'ll forever be my baby ♡',;toast(`Selamat ulang tahun ke-${A}, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
 $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
 // draggable stickers
 $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
