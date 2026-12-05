@@ -1,5 +1,5 @@
 // ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Sayang",age:20,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins."};
+const BIRTHDAY_CONFIG={name:"Salma",age:19,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins."};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
@@ -21,7 +21,7 @@ let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.
 function countUp(){const nv=$('#nv'),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);nv.textContent=Math.round(A*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWidth;n.classList.add('bn');burst(e.clientX,e.clientY,50);vib(20);if(e.target.closest('#cut'))toast(BIRTHDAY_CONFIG.birthdayMessage+' ✨')};
 // slide 2 calendar
-const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+const now=new Date(2026,11,6),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
 $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
