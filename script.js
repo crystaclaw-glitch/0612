@@ -109,12 +109,12 @@ const rl=$('#rs');rl.style.setProperty('--n',A);let rd=0;
 for(let i=0;i<A;i++){const li=document.createElement('li');li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
 // slide 7 things
 const TH=[
-['images/foto1.jpg','Teks untuk foto pertama ♡'],
-['images/foto2.jpg','Teks untuk foto kedua ♡'],
-['images/foto3.jpg','Teks untuk foto ketiga ♡'],
-['images/foto4.jpg','Teks untuk foto keempat ♡'],
-['images/foto5.jpg','Teks untuk foto kelima ♡'],
-['images/foto6.jpg','Teks untuk foto keenam ♡']
+['images/foto1.jpg','Whimsical, i don\'t know why, maybe because your theme mostly whimsy, and actually it does suits you sayaang ♡'],
+['images/foto2.jpg','Your current muse, caantik kayak kamu, she remind me of you karena sama-sama gemes ♡'],
+['images/foto3.jpg','First muse i met you, you look like her too sometimes, cantiknya sama ♡'],
+['images/foto4.jpg','Aktif, petakilan & suka pink jugaa, mirip pinky pie. Liat dia suka keinget sama kamu ♡'],
+['images/foto5.jpg','The flowers you liked, i actually see reason you liked lily, cantik bunga nya ♡'],
+['images/foto6.jpg','Your forever boyfriend kayak nya dia ini ♡']
 ];
 $('#pg').innerHTML=TH.map((t,i)=>`<div class="pf" data-k="${i}">${t[0].length>3?`<img src="${t[0]}" alt="">`:t[0]}</div>`).join('');
 $$('.pf').forEach(f=>f.onclick=e=>{toast(TH[f.dataset.k][1]);burst(e.clientX,e.clientY,30);vib(15)});
