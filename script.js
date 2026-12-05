@@ -25,7 +25,45 @@ const now=new Date(2026,11,6),dm=new Date(now.getFullYear(),now.getMonth()+1,0).
 $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
-$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
+// 📝 NOTES PER TANGGAL: baris pertama = tanggal 1, baris kedua = tanggal 2, dst.
+const NOTES=[
+'Awal bulan, awal cerita baik ♡',
+'Semoga harimu lembut hari ini',
+'Jangan lupa makan, ya 🍓',
+'Kamu sudah berusaha dengan baik',
+'Besok ada yang spesial... 🤫',
+'Selamat ulang tahun! Hari ini milikmu 🎂',
+'Senyummu masih jadi favoritku',
+'Pelan-pelan juga tidak apa-apa',
+'Kamu lebih kuat dari yang kamu kira',
+'Semoga ada kabar baik untukmu',
+'Istirahat yang cukup, ya 🌙',
+'Kamu pantas disayangi',
+'Hari ini, banggalah pada dirimu',
+'Semoga tawamu banyak hari ini',
+'Setengah bulan terlewati, hebat!',
+'Kamu membawa hangat ke mana pun',
+'Semoga doamu segera terjawab',
+'Minum air putih dulu 💧',
+'Kamu tidak sendirian',
+'Hal baik sedang menujumu',
+'Anniv kita loh ya',
+'Kamu berarti sekali',
+'Semoga hatimu tenang',
+'Satu pelukan jauh untukmu 🤗',
+'Semoga harimu manis seperti kue',
+'Kenangan baik menunggumu',
+'Jangan terlalu keras pada diri sendiri',
+'Terima kasih sudah bertahan',
+'Mimpimu layak diperjuangkan',
+'Sebentar lagi tahun baru ✨',
+'Tutup tahun dengan senyuman ♡'
+];
+function closeNote(){const n=$('#note');if(n)n.remove()}
+function showNote(el,d){closeNote();const n=document.createElement('div');n.id='note';n.textContent=NOTES[d-1];n.style.cssText="position:fixed;z-index:65;width:170px;padding:12px;background:#fbf4f2;color:#7a3b41;border:2px dashed #d89aa0;box-shadow:0 8px 18px #0005;font:italic 700 15px/1.35 'Cormorant Garamond',serif;text-align:center;rotate:-2deg;pointer-events:none";document.body.appendChild(n);const r=el.getBoundingClientRect(),w=n.offsetWidth,h=n.offsetHeight;n.style.left=Math.min(Math.max(r.left+r.width/2-w/2,8),innerWidth-w-8)+'px';n.style.top=(r.top-h-8>8?r.top-h-8:r.bottom+8)+'px'}
+addEventListener('pointerdown',e=>{if(!e.target.closest('#gr span:not(.w)'))closeNote()});
+addEventListener('keydown',closeNote);
+$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{showNote(s,+s.textContent);if(s.hasAttribute('data-td'))mid();else pop(e.clientX,e.clientY,'♥')});
 $('#hb').onclick=()=>{toast('The sweetest soul, versi ke-'+A+' 🌹');burst(innerWidth/2,innerHeight/2,40)};
 // slide 3 wish
 const cake=$('#cake');let lit=0;
