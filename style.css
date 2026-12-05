@@ -1,65 +1,65 @@
-// ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Sayang",age:20,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins."};
-const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
-$$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
-// confetti
-const cv=$('#cf'),x=cv.getContext('2d');let Q=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
-function burst(px,py,n=80){const cols=['#7a3b41','#d89aa0','#f3d9da','#e4b7bc','#fbf4f2'];for(let i=0;i<n;i++)Q.push({x:px,y:py,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,r:Math.random()*6+4,c:cols[i%5],a:1,t:Math.random()*6,vt:(Math.random()-.5)*.3,h:Math.random()<.35});if(!run){run=1;loop()}}
-function loop(){x.clearRect(0,0,cv.width,cv.height);Q=Q.filter(p=>p.a>.02);Q.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.t+=p.vt;p.a-=.007;x.save();x.globalAlpha=Math.max(p.a,0);x.translate(p.x,p.y);x.rotate(p.t);x.fillStyle=p.c;if(p.h){x.font=p.r*3+'px serif';x.fillText('♥',0,0)}else x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});Q.length?requestAnimationFrame(loop):run=0}
-const mid=()=>burst(innerWidth/2,innerHeight/2,120);
-setInterval(()=>{if(document.hidden)return;const h=document.createElement('span');h.className='fh';h.textContent=rnd(['♥','♡','✦']);const d=7+Math.random()*6;h.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${d}s;--dx:${(Math.random()-.5)*120}px`;$('#fx').appendChild(h);setTimeout(()=>h.remove(),d*1000)},900);
-function pop(px,py,t){const e=document.createElement('span');e.className='pp';e.textContent=t||rnd(['♥','✨','🎀','🌹','💖']);e.style.left=px+'px';e.style.top=py+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
-addEventListener('pointerdown',e=>{if(!e.target.closest('.dg,#ui'))pop(e.clientX,e.clientY)});
-// slides
-const S=$$('.slide');let c=0;const dots=$('#dots');S.forEach((_,i)=>{const b=document.createElement('b');b.onclick=()=>go(i);dots.appendChild(b)});
-function go(n){if(n<0||n>=S.length)return;c=n;S.forEach((s,i)=>{s.classList.toggle('active',i==n);s.classList.toggle('before',i<n);s.classList.toggle('after',i>n)});[...dots.children].forEach((b,i)=>b.classList.toggle('on',i==n));$('#prev').disabled=n==0;$('#next').disabled=n==S.length-1;if(n==0)countUp();vib(10)}
-$('#prev').onclick=()=>go(c-1);$('#next').onclick=()=>go(c+1);$('#rp').onclick=()=>go(0);
-addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(c+1);if(e.key=='ArrowLeft')go(c-1)});
-let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(c+(d<0?1:-1))});
-// slide 1
-function countUp(){const nv=$('#nv'),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);nv.textContent=Math.round(A*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
-$('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWidth;n.classList.add('bn');burst(e.clientX,e.clientY,50);vib(20);if(e.target.closest('#cut'))toast(BIRTHDAY_CONFIG.birthdayMessage+' ✨')};
-// slide 2 calendar
-const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
-$('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
-const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
-let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
-$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
-$('#hb').onclick=()=>{toast('The sweetest soul, versi ke-'+A+' 🌹');burst(innerWidth/2,innerHeight/2,40)};
-// slide 3 wish
-const cake=$('#cake');let lit=0;
-$('#mw').onclick=e=>{if(lit)return;lit=1;cake.classList.add('lit');$('#bl').classList.add('show');burst(e.clientX,e.clientY,40);toast('Lilinnya menyala. Pejamkan mata, buat satu permintaan 🕯️')};
-cake.onclick=()=>{if(!lit)$('#mw').click()};
-function blow(){if(!lit||cake.classList.contains('out'))return;cake.classList.add('out');$('#bl').classList.remove('show');setTimeout(()=>{mid();$('#wm').classList.add('show')},500)}
-$('#bl').onclick=blow;
-$('#mic').onclick=async()=>{if(!lit)$('#mw').click();try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ac=new AudioContext(),an=ac.createAnalyser(),d=new Uint8Array(an.fftSize);ac.createMediaStreamSource(st).connect(an);toast('Tiup pelan ke mic 🌬️');(function t(){an.getByteTimeDomainData(d);let m=0;d.forEach(v=>m=Math.max(m,Math.abs(v-128)));if(m>70){blow();st.getTracks().forEach(k=>k.stop());return}if(!cake.classList.contains('out'))requestAnimationFrame(t)})()}catch(e){toast('Mic tidak tersedia, pakai tombol saja ♡')}};
-$$('[data-t]').forEach(e=>e.addEventListener('click',ev=>{toast(e.dataset.t);pop(ev.clientX,ev.clientY,'✨')}));
-// slide 4 heart film
-$('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,40);toast($('.hp').classList.contains('col')?'Film selesai dicuci: warna aslimu muncul 🎞️':'Kembali ke hitam putih klasik 🎞️')};
-$('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
-// slide 5 envelope
-const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, kesayanganku.\n\nKalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin kamu tahu bahwa aku bangga sekali padamu: pada caramu bertahan di hari-hari yang berat, pada caramu tetap baik walau dunia tidak selalu baik, dan pada caramu mencintai dengan tulus.\n\nTerima kasih sudah ada. Semoga di usia ${A} ini kamu lebih sayang pada dirimu sendiri, lebih banyak tertawa, dan lebih sering dipeluk oleh hal-hal baik. Apa pun yang terjadi, aku di sini.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
-$('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
-$('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
-$('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
-$('#lx').onclick=()=>$('#lm').classList.remove('on');$('#lm').onclick=e=>{if(e.target.id=='lm')$('#lm').classList.remove('on')};
-// slide 6 reasons
-const RS=['kebaikanmu','hatimu yang indah','selera humormu','perhatianmu','kegigihanmu','senyummu','kesabaranmu','kecerdasanmu','ketangguhanmu','kejujuranmu','kreativitasmu','kepedulianmu yang tulus','kekuatanmu di hari-hari sulit','kemauanmu untuk terus belajar','keunikan kecilmu','kehadiranmu yang menenangkan','ketulusanmu','mimpi dan ambisimu','caramu membuat orang merasa disayang','tawamu yang menular','caramu peduli diam-diam','keberanianmu mencoba lagi','kelembutanmu','semangatmu','rasa ingin tahumu','caramu mencintai','caramu bertahan','kesederhanaanmu','kerja kerasmu','cahayamu'];
-const rl=$('#rs');rl.style.setProperty('--n',A);let rd=0;
-for(let i=0;i<A;i++){const li=document.createElement('li'),last=i==A-1;li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${last?'cukup dengan menjadi dirimu ♡':RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
-// slide 7 things
-const TH=[['images/child.jpg','Senyum kecil di bawah topi jerami itu masih sama.'],['images/now.jpg','Tatapan tenang yang bikin dunia ikut diam.'],['images/portrait.jpg','Cahaya blush hangat ini, hangat dan berani seperti kamu.'],['🧸','Hal-hal lucu yang selalu membuatmu bahagia.'],['🌹','Warna blush, warna edisi ini. Warna kamu.'],['🎶','Lagu-lagu yang diam-diam kamu nyanyikan sendiri.']];
-$('#pg').innerHTML=TH.map((t,i)=>`<div class="pf" data-k="${i}">${t[0].length>3?`<img src="${t[0]}" alt="">`:t[0]}</div>`).join('');
-$$('.pf').forEach(f=>f.onclick=e=>{toast(TH[f.dataset.k][1]);burst(e.clientX,e.clientY,30);vib(15)});
-// slide 8 wishes
-const WS=['orang-orang yang tulus','kesempatan baru','tidur yang nyenyak','keberhasilan dalam semua yang kamu perjuangkan','kekuatan melewati apa pun','cinta yang tenang','kebaikan di setiap langkah','ketenangan hati','hari-hari yang baik','kejutan-kejutan indah','kenangan yang berharga','berkah tak terhitung','kedamaian','tawa tanpa alasan'];
-$('#wds').innerHTML=WS.map(w=>`<span style="--r:${(Math.random()*6-3).toFixed(1)}deg">${w}</span>`).join('');let wd=0;
-$$('#wds span').forEach(s=>s.onclick=e=>{if(s.classList.contains('on'))return;s.classList.add('on');wd++;toast('Semoga hidup memberimu '+s.textContent+' ♡');pop(e.clientX,e.clientY,'✨');if(wd==WS.length){mid()}});
-$$('.gs svg').forEach((g,i)=>g.onclick=e=>{g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk');burst(e.clientX,e.clientY,40);toast(['Hadiah pertama: pelukan dariku 🤗','Hadiah kedua: waktu yang tenang untukmu 🌙','Hadiah ketiga: seribu alasan untuk tersenyum 🌷'][i])});
-// slide 9 locket
-$('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='dulu dan sekarang, kamu tetap luar biasa ✨';toast(`Selamat ulang tahun ke-${A}, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
-$$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
-// draggable stickers
-$$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
-go(0);
+:root{--bg:#7a3b41;--wine:#7a3b41;--cream:#fbf4f2;--red:#7a3b41;--pink:#d89aa0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Cormorant Garamond',serif;color:var(--red);-webkit-tap-highlight-color:transparent}
+#deck{position:fixed;inset:0;perspective:1600px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6dvh,14px);padding:16px 18px 78px;text-align:center;overflow:hidden;transform-origin:left center;opacity:0;visibility:hidden;transition:transform 1.1s cubic-bezier(.3,.7,.2,1),opacity .9s,visibility 0s 1s}
+.slide.active{opacity:1;visibility:visible;transition-delay:0s;transform:none}
+.slide.before{transform:rotateY(-105deg);opacity:0}.slide.after{transform:translateX(26%) rotateY(10deg);opacity:0}
+.cream{background:#f3d9da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .23 0 0 0 0 .25 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:inset 0 0 90px #d89aa066}
+.wine{background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:inset 0 0 110px #7a3b41;color:var(--cream)}
+.r{opacity:0;transform:translateY(20px)}.active .r{opacity:1;transform:none;transition:all .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*.15s + .5s)}
+.scr{font:400 clamp(24px,7.4vw,38px)/1.1 'Pinyon Script',cursive}.scr.sm{font-size:clamp(18px,5vw,24px)}.scr.big{font-size:clamp(34px,10vw,52px)}
+.ser{font:italic 500 clamp(15px,4.2vw,19px)/1.4 'Cormorant Garamond',serif}.ser.sm{font-size:clamp(13px,3.5vw,16px);max-width:420px;font-style:normal}
+.tip{font:italic 500 14px 'Cormorant Garamond';opacity:.75;animation:bob 1.4s infinite}@keyframes bob{50%{translate:0 -4px}}
+.dg{position:absolute;z-index:6;font-size:30px;cursor:grab;touch-action:none;user-select:none;color:var(--red);animation:wg 2.4s ease-in-out infinite}.dg.hold{animation:none;scale:1.3}@keyframes wg{50%{rotate:12deg;translate:0 -5px}}
+.num{margin:2dvh 0;max-width:100vw;translate:-5vw 0;position:relative;display:flex;justify-content:center;align-items:center;font:900 min(40vw,28dvh)/.82 'Playfair Display',serif;color:var(--red);cursor:pointer;text-shadow:3px 3px 0 #d89aa088;letter-spacing:-.04em}.num.bn{animation:nb .6s}@keyframes nb{40%{transform:scale(1.12) rotate(-3deg)}}
+.cut{position:absolute;left:50%;top:52%;width:46%;translate:-50% -50%;rotate:-5deg;background:#fbf4f2;padding:5px;border-radius:44% 44% 38% 38%/34% 34% 28% 28%;box-shadow:0 8px 22px #0005;animation:sw 4s ease-in-out infinite}.cut img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:inherit;display:block}@keyframes sw{50%{rotate:-1deg;translate:-50% -52%}}
+.tape{position:absolute;top:-8px;left:50%;width:46px;height:14px;background:#d89aa0cc;translate:-50% 0;rotate:4deg}
+.cal{position:relative;width:min(340px,100%);background:#fbf4f2;border:1px solid #d89aa0;padding:10px;box-shadow:0 8px 20px #0003;rotate:-1.5deg;background-image:linear-gradient(#d89aa099 1px,transparent 1px),linear-gradient(90deg,#d89aa099 1px,transparent 1px);background-size:100% 20%,14.28% 100%}
+.mo{font:700 12px 'Playfair Display';letter-spacing:.2em;text-transform:uppercase;text-align:left;margin-bottom:4px}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font:700 13px 'Playfair Display'}.gr span{padding:5px 0;cursor:pointer;position:relative;transition:transform .2s}.gr span:active{transform:scale(1.4)}.gr .w{font:500 10px Cormorant Garamond;cursor:default;opacity:.6}
+.gr .td{color:#fbf4f2;z-index:1}.gr .td::before{content:"";position:absolute;inset:-1px 2px;background:var(--red);border-radius:50%;z-index:-1;animation:beat 1.5s infinite}@keyframes beat{50%{scale:1.15}}
+.hb{font:400 clamp(20px,6vw,28px)/1 'Pinyon Script';margin-top:6px}.hb small{display:block;font:italic 13px Cormorant Garamond}
+.lace{font:400 clamp(24px,7vw,32px) 'Pinyon Script';color:var(--cream);background:none;border:3px double var(--cream);border-radius:50%/60%;padding:14px 34px;cursor:pointer;outline:5px dotted #fbf4f277;outline-offset:3px;transition:.25s}.lace:active{scale:.92}
+.side{position:absolute;display:flex;flex-direction:column;gap:12px;font:italic 500 16px Cormorant Garamond;z-index:3}.side.l{left:14px;top:46%}.side.rr{right:14px;top:36%;align-items:center}.side i{font-style:normal;cursor:pointer;font-family:'Pinyon Script';font-size:20px}
+.gi{width:34px;height:34px;color:var(--cream);cursor:pointer}.blw{font:italic 500 15px Cormorant Garamond;rotate:4deg}.bal{font-size:34px;cursor:pointer;font-weight:400;animation:wg 3s infinite}
+.cake{width:min(62vw,30dvh*.87);height:auto;overflow:visible;cursor:pointer}.cake .fl{opacity:0;transition:opacity .5s}.cake.lit .fl{opacity:1}.cake .fl ellipse{transform-box:fill-box;transform-origin:50% 100%;animation:fk .25s infinite alternate}@keyframes fk{to{scale:1.15 1.2;rotate:4deg}}
+.cake.out .fl{opacity:0}.wm{max-width:420px;opacity:0;height:0;overflow:hidden}.wm.show{opacity:1!important;height:auto}.btn,.lnk{font:700 17px 'Cormorant Garamond';cursor:pointer}.btn{background:var(--cream);color:var(--red);border:0;border-radius:99px;padding:11px 26px;display:none;box-shadow:0 6px 18px #0005}.btn.show{display:block}.lnk{background:none;border:0;color:inherit;text-decoration:underline;opacity:.8;font-size:15px}
+.hw{width:min(76vw,44dvh);aspect-ratio:1;cursor:pointer;filter:drop-shadow(0 8px 14px #0004)}.ho{width:100%;height:100%;background:var(--red);clip-path:url(#hc);padding:0;display:grid;place-items:center}.hp{width:96%;height:96%;clip-path:url(#hc);position:relative;overflow:hidden;background:#7a3b41}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:35% 20%;display:block;filter:grayscale(1) contrast(1.15) sepia(.3);transition:filter 2.2s;animation:fk2 .18s infinite}.hp.col img{filter:none}@keyframes fk2{50%{opacity:.93}}
+.gn{position:absolute;inset:-50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.35;mix-blend-mode:overlay;animation:gr .5s steps(4) infinite}@keyframes gr{25%{translate:-5% 4%}50%{translate:6% -3%}75%{translate:-3% -6%}}
+.sc{position:absolute;top:0;bottom:0;width:1px;background:#fbf4f299;left:30%;animation:sc 2.2s linear infinite}@keyframes sc{20%{left:70%;opacity:.8}21%{opacity:0}60%{left:45%;opacity:0}61%{opacity:.7}100%{left:55%}}
+.env{position:relative;width:min(300px,82vw);height:min(200px,24dvh);margin-top:34px;cursor:pointer}.env .bk{position:absolute;inset:0;background:#d89aa0;border-radius:4px;box-shadow:0 10px 25px #0006}
+.env .fp{position:absolute;left:0;right:0;top:0;height:60%;background:#e4b7bc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s .15s,z-index 0s .5s;z-index:4}
+.env::after{content:"";position:absolute;inset:0;background:#f3d9da;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:4px}
+.lt{position:absolute;left:6%;right:6%;top:6%;bottom:6%;background:#fbf4f2;z-index:2;border-top:8px dotted #d89aa0;transition:transform .9s .3s;padding:12px 10px;font:italic 500 14px/1.3 Cormorant Garamond;color:var(--red)}.lt small{font-size:11px;opacity:.7}.lc{display:none}
+.env.open .fp{transform:rotateX(180deg);z-index:1}.env.open .lt{transform:translateY(-62%);z-index:5}
+.seal{position:absolute;left:50%;top:50%;translate:-50% -30%;z-index:6;width:46px;height:46px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d89aa0,#7a3b41);color:#f3d9da;font-size:20px;cursor:pointer;box-shadow:0 4px 10px #0007;animation:beat 1.6s infinite;transition:.5s}.env.open .seal{opacity:0;pointer-events:none}
+#lm{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#7a3b41cc;padding:16px}#lm.on{display:grid}#lm .sheet{position:relative;width:min(400px,100%);max-height:86dvh;overflow:auto;background:#fbf4f2;color:var(--red);padding:26px 22px;border:6px double #d89aa0;animation:op .6s}@keyframes op{from{transform:translateY(60px) scale(.8);opacity:0}}
+#lm p#lb{font:500 17px/1.55 'Cormorant Garamond';text-align:left;margin-top:10px}.x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;color:var(--red);cursor:pointer}
+.rs{list-style:none;padding:0;width:min(380px,100%);height:min(62dvh,560px);display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:500 clamp(9px,calc((100dvh - 250px)/var(--n)*.6),15px)/1 'Cormorant Garamond'}
+.rs li{display:flex;gap:10px;cursor:pointer;transition:.3s;padding:0 4px}.rs li b{width:2.4em;opacity:.6}.rs li.on{background:var(--red);color:var(--cream);padding-left:12px;border-radius:3px}
+#rc{font-style:normal}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.6dvh,20px) 18px;width:min(360px,100%)}.pf{background:var(--cream);padding:6px;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(40px,12vw,64px);cursor:pointer;box-shadow:0 8px 16px #0005;transition:.3s;max-height:17dvh;margin:auto;width:100%}.pf:nth-child(odd){rotate:-3deg}.pf:nth-child(even){rotate:3deg}.pf:active{scale:1.1;rotate:0deg}.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.wds{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:min(380px,100%)}.wds span{background:var(--red);color:var(--cream);font:italic 700 clamp(10px,3vw,13px) 'Cormorant Garamond';padding:3px 8px;cursor:pointer;rotate:var(--r);transition:.3s}.wds span:active{scale:1.2}.wds span.on{background:var(--pink);color:var(--red);text-decoration:line-through}
+.gs{display:flex;align-items:flex-end;gap:2px;color:var(--red)}.gs svg{cursor:pointer;transition:.3s}.g1,.g3{width:20vw;max-width:90px;height:20vw;max-height:90px}.g2{width:28vw;max-width:120px;height:28vw;max-height:120px}.gs svg.shk{animation:sk .5s}@keyframes sk{25%{rotate:-12deg}60%{rotate:12deg}}
+.cds{display:flex;gap:14px}.cds i{width:8px;height:34px;background:var(--cream);border-radius:3px;position:relative;cursor:pointer}.cds i::before{content:"";position:absolute;left:50%;top:-14px;width:8px;height:13px;margin-left:-4px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#f3d9da;animation:fk .25s infinite alternate;transition:.4s}.cds i.off::before{opacity:0}
+.lk{display:flex;gap:2%;width:min(340px,92vw);cursor:pointer;filter:drop-shadow(0 10px 18px #0006)}.lh{position:relative;flex:1;aspect-ratio:1;clip-path:url(#hc);background:linear-gradient(135deg,#fbf4f2,#d89aa0 60%,#f3d9da);padding:6%}.lh img{width:100%;height:100%;clip-path:url(#hc);object-fit:cover;object-position:50% 25%;display:block}
+.ld{position:absolute;inset:0;background:linear-gradient(135deg,#fbf4f2,#d89aa0 55%,#f3d9da);transition:transform 1s,opacity 1s;transform-origin:var(--o)}.lh:first-child .ld{--o:left}.lh:last-child .ld{--o:right}.lk.open .lh:first-child .ld{transform:rotateY(-170deg);opacity:0}.lk.open .lh:last-child .ld{transform:rotateY(170deg);opacity:0}
+#ui{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+#ui button{font:700 15px 'Cormorant Garamond';border:1.5px solid #7a3b41;background:#fbf4f2ee;color:var(--red);border-radius:99px;padding:10px 20px;cursor:pointer}#ui button:disabled{opacity:.35}
+#dots{display:flex;gap:6px}#dots b{width:7px;height:7px;border-radius:50%;background:#d89aa0;transition:.4s}#dots b.on{width:20px;border-radius:8px;background:var(--red)}#num2{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.fh{position:absolute;bottom:-30px;color:#d89aa0;opacity:0;animation:fl linear forwards}@keyframes fl{10%{opacity:.45}100%{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+.pp{position:fixed;z-index:60;pointer-events:none;font-size:22px;transform:translate(-50%,-50%);animation:pu 1s forwards}@keyframes pu{to{transform:translate(-50%,-90px) scale(1.5);opacity:0}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,30px);max-width:88vw;background:#7a3b41;color:var(--cream);padding:10px 18px;border-radius:14px;font:italic 500 16px/1.35 'Cormorant Garamond';opacity:0;transition:.4s;z-index:80;pointer-events:none;text-align:center;border:1px solid #d89aa0}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-height:640px){.scr.sm{display:none}}
+/* cover (slide 1) - penyesuaian HP */
+.slide[data-i="0"]{gap:clamp(8px,2.2dvh,20px)}
+.slide[data-i="0"] .scr{font-size:clamp(26px,8vw,38px)}
+.slide[data-i="0"] .scr.sm{font-size:clamp(20px,6vw,28px);display:block}
+.slide[data-i="0"] .ser{font-size:clamp(17px,5vw,22px)}
+.slide[data-i="0"] .dg:nth-of-type(2){top:3%!important;right:4%!important}
+.slide[data-i="0"] .dg:nth-of-type(3){bottom:14%!important;left:8%!important}
+
+#musik{position:fixed;top:12px;right:12px;z-index:45;width:40px;height:40px;border-radius:50%;border:1.5px solid #7a3b41;background:#fbf4f2;color:#7a3b41;font-size:18px;cursor:pointer}
