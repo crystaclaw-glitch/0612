@@ -5,7 +5,7 @@ $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.text
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
 // confetti
 const cv=$('#cf'),x=cv.getContext('2d');let Q=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
-function burst(px,py,n=80){const cols=['#8b1d2c','#d9a7ab','#f2e8d3','#d4af6a','#fff'];for(let i=0;i<n;i++)Q.push({x:px,y:py,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,r:Math.random()*6+4,c:cols[i%5],a:1,t:Math.random()*6,vt:(Math.random()-.5)*.3,h:Math.random()<.35});if(!run){run=1;loop()}}
+function burst(px,py,n=80){const cols=['#7a3b41','#d89aa0','#f3d9da','#e4b7bc','#fbf4f2'];for(let i=0;i<n;i++)Q.push({x:px,y:py,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,r:Math.random()*6+4,c:cols[i%5],a:1,t:Math.random()*6,vt:(Math.random()-.5)*.3,h:Math.random()<.35});if(!run){run=1;loop()}}
 function loop(){x.clearRect(0,0,cv.width,cv.height);Q=Q.filter(p=>p.a>.02);Q.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.t+=p.vt;p.a-=.007;x.save();x.globalAlpha=Math.max(p.a,0);x.translate(p.x,p.y);x.rotate(p.t);x.fillStyle=p.c;if(p.h){x.font=p.r*3+'px serif';x.fillText('♥',0,0)}else x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});Q.length?requestAnimationFrame(loop):run=0}
 const mid=()=>burst(innerWidth/2,innerHeight/2,120);
 setInterval(()=>{if(document.hidden)return;const h=document.createElement('span');h.className='fh';h.textContent=rnd(['♥','♡','✦']);const d=7+Math.random()*6;h.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${d}s;--dx:${(Math.random()-.5)*120}px`;$('#fx').appendChild(h);setTimeout(()=>h.remove(),d*1000)},900);
@@ -49,7 +49,7 @@ const RS=['kebaikanmu','hatimu yang indah','selera humormu','perhatianmu','kegig
 const rl=$('#rs');rl.style.setProperty('--n',A);let rd=0;
 for(let i=0;i<A;i++){const li=document.createElement('li'),last=i==A-1;li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${last?'cukup dengan menjadi dirimu ♡':RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
 // slide 7 things
-const TH=[['images/child.jpg','Senyum kecil di bawah topi jerami itu masih sama.'],['images/now.jpg','Tatapan tenang yang bikin dunia ikut diam.'],['images/portrait.jpg','Cahaya merah hangat ini, hangat dan berani seperti kamu.'],['🧸','Hal-hal lucu yang selalu membuatmu bahagia.'],['🌹','Warna merah, warna edisi ini. Warna kamu.'],['🎶','Lagu-lagu yang diam-diam kamu nyanyikan sendiri.']];
+const TH=[['images/child.jpg','Senyum kecil di bawah topi jerami itu masih sama.'],['images/now.jpg','Tatapan tenang yang bikin dunia ikut diam.'],['images/portrait.jpg','Cahaya blush hangat ini, hangat dan berani seperti kamu.'],['🧸','Hal-hal lucu yang selalu membuatmu bahagia.'],['🌹','Warna blush, warna edisi ini. Warna kamu.'],['🎶','Lagu-lagu yang diam-diam kamu nyanyikan sendiri.']];
 $('#pg').innerHTML=TH.map((t,i)=>`<div class="pf" data-k="${i}">${t[0].length>3?`<img src="${t[0]}" alt="">`:t[0]}</div>`).join('');
 $$('.pf').forEach(f=>f.onclick=e=>{toast(TH[f.dataset.k][1]);burst(e.clientX,e.clientY,30);vib(15)});
 // slide 8 wishes
