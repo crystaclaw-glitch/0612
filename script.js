@@ -90,7 +90,7 @@ const RS = [
   'Your little habits',
   'Your determination',
   'Your smile',
-  'Your "gaje lu"',
+  'Your "Gaje Lu"',
   'Your honesty',
   'Your intelligence',
   'Your curiosity',
@@ -106,7 +106,7 @@ const RS = [
   'Simply being you'
 ];
 const rl=$('#rs');rl.style.setProperty('--n',A);let rd=0;
-for(let i=0;i<A;i++){const li=document.createElement('li'),last=i==A-1;li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${last?'cukup dengan menjadi dirimu ♡':RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
+for(let i=0;i<A;i++){const li=document.createElement('li');li.innerHTML=`<b>${String(i+1).padStart(2,'0')}.</b>${RS[i%RS.length]}`;li.onclick=e=>{if(li.classList.contains('on'))return;li.classList.add('on');rd++;$('#rc').textContent=`(${rd}/${A})`;pop(e.clientX,e.clientY,'♥');vib(10);if(rd==A){mid();toast(`Semua ${A} alasan sudah kamu rasakan. Dan masih banyak lagi 💗`)}};rl.appendChild(li)}
 // slide 7 things
 const TH=[
 ['images/foto1.jpg','Teks untuk foto pertama ♡'],
